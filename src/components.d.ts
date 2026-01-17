@@ -11,7 +11,10 @@ export {}
 /* prettier-ignore */
 declare module 'vue' {
   export interface GlobalComponents {
-    HelloWorld: typeof import('./components/HelloWorld.vue')['default']
+    FromsRegistro: typeof import('./components/FromsRegistro.vue')['default']
+    HelloWorld: typeof import('./components/InicioBanco.vue')['default']
+    InicioBanco: typeof import('./components/InicioBanco.vue')['default']
+    ModalDatos: typeof import('./components/ModalDatos.vue')['default']
     RouterLink: typeof import('vue-router')['RouterLink']
     RouterView: typeof import('vue-router')['RouterView']
   }
