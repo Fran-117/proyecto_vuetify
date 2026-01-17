@@ -19,8 +19,8 @@
 </template>
 
 <script lang="ts" setup>
-import { ref } from 'vue';
-import { listaUsuarios } from './ListaUsuarios';
+import { ref, onMounted } from 'vue';
+import { listaUsuarios, editar } from './ListaUsuarios';
 
 const reglas ={
     requerido: (valor: string) => !!valor || 'Este campo es requerido.',
@@ -43,22 +43,40 @@ const usuarioNuevo = ref ({
     Telefono: ''
 });
 
+onMounted(() => {
+    if (editar.value) {
+        usuarioNuevo.value.Nombre = editar.value.nombre;
+        usuarioNuevo.value.Correo = editar.value.correo;
+        usuarioNuevo.value.Telefono = editar.value.telefono;
+    }
+});
+
 const enviarDatos = async () => {
 
     const { valid } = await formulario.value.validate();
     if (!valid) return;
 
-    listaUsuarios.value.push({
-        nombre: usuarioNuevo.value.Nombre,
-        correo: usuarioNuevo.value.Correo,
-        telefono: usuarioNuevo.value.Telefono
+if (editar.value !== null) {
+        const index = editar.value.originalIndex;
+        listaUsuarios.value[index] = {
+            nombre: usuarioNuevo.value.Nombre,
+            correo: usuarioNuevo.value.Correo,
+            telefono: usuarioNuevo.value.Telefono
+        };
+        editar.value = null;
+    } 
+    else {
+        listaUsuarios.value.push({
+            nombre: usuarioNuevo.value.Nombre,
+            correo: usuarioNuevo.value.Correo,
+            telefono: usuarioNuevo.value.Telefono
     });
 
     usuarioNuevo.value.Nombre = '';
     usuarioNuevo.value.Correo = '';
     usuarioNuevo.value.Telefono = '';
-};
-
+}
+}
 console.log("Datos enviados:", listaUsuarios.value);
 
 </script>

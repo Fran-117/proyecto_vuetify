@@ -1,7 +1,9 @@
 <template>
     <v-data-table :items="listaUsuarios"></v-data-table>
 
-    <v-btn to="/Editar">Editar tabla</v-btn>
+    <div class="text-center mt-4">
+        <v-btn to="/Editar">Editar tabla</v-btn>
+    </div>
 </template>
 
 <script lang="ts" setup>
